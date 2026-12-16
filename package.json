@@ -1,0 +1,127 @@
+{
+  "name": "inkseal-pdf",
+  "productName": "InkSeal PDF",
+  "version": "1.0.0",
+  "description": "Cross-platform PDF editor and document signer with saved signatures for Windows and Linux",
+  "homepage": "https://github.com/jreid007-tech/inkseal-pdf",
+  "author": {
+    "name": "Justin Reid",
+    "email": "maintainer@inkseal.local"
+  },
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "dev:electron": "concurrently -k \"npm run dev\" \"wait-on http://localhost:5173 && cross-env ELECTRON_START_URL=http://localhost:5173 electron .\"",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "start": "electron .",
+    "pack:linux": "npm run build && electron-builder --linux AppImage deb",
+    "pack:win": "npm run build && electron-builder --win portable nsis zip",
+    "pack:win-portable": "npm run build && electron-builder --win zip",
+    "pack:all": "npm run build && electron-builder -lw"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.1.1",
+    "@fontsource/dancing-script": "^5.1.1",
+    "@fontsource/great-vibes": "^5.1.1",
+    "@fontsource/sacramento": "^5.1.1",
+    "lucide-react": "^0.469.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.inkseal.pdfeditor",
+    "productName": "InkSeal PDF",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "electron/main.cjs"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Office",
+      "icon": "build/icon.png",
+      "artifactName": "InkSeal-PDF-${version}-linux-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "InkSeal-PDF-${version}-win-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "InkSeal-PDF-${version}-win-${arch}-portable.${ext}"
+    },
+    "nsis": {
+      "artifactName": "InkSeal-PDF-${version}-win-${arch}-setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "artifactName": "InkSeal-PDF-${version}-mac-${arch}.${ext}"
+    }
+  }
+}
