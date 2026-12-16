@@ -1,7 +1,7 @@
 {
   "name": "inkseal-pdf",
   "productName": "InkSeal PDF",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Cross-platform PDF editor and document signer with saved signatures for Windows and Linux",
   "homepage": "https://github.com/jreid007-tech/inkseal-pdf",
   "author": {
