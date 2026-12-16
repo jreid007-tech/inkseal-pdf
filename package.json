@@ -17,10 +17,10 @@
     "preview": "vite preview",
     "test": "vitest run",
     "start": "electron .",
-    "pack:linux": "npm run build && electron-builder --linux AppImage deb",
-    "pack:win": "npm run build && electron-builder --win portable nsis zip",
-    "pack:win-portable": "npm run build && electron-builder --win zip",
-    "pack:all": "npm run build && electron-builder -lw"
+    "pack:linux": "npm run build && electron-builder --linux AppImage deb --publish never",
+    "pack:win": "npm run build && electron-builder --win portable nsis zip --publish never",
+    "pack:win-portable": "npm run build && electron-builder --win zip --publish never",
+    "pack:all": "npm run build && electron-builder -lw --publish never"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.1.1",
