@@ -1,6 +1,29 @@
 # InkSeal PDF
 
-A fast, 100% offline, cross-platform PDF editor and document signer with a persistent local **Signature Vault** — built for **Linux** and **Windows** (plus macOS).
+A fast, 100% offline, cross-platform PDF editor and document signer with a persistent local **Signature Vault** — built for **Windows** and **Linux** (plus macOS).
+
+## Downloads
+
+Pre-built installers and portable packages are available on the **[GitHub Releases](https://github.com/jreid007-tech/inkseal-pdf/releases)** page:
+
+| Platform | Package | Notes |
+| --- | --- | --- |
+| **Windows (x64)** | `InkSeal-PDF-*-win-x64-setup.exe` | Standard Windows installer (Start Menu & Desktop shortcuts) |
+| **Windows (x64)** | `InkSeal-PDF-*-win-x64-portable.exe` | Standalone single-file portable executable (no install) |
+| **Windows (x64)** | `InkSeal-PDF-*-win-x64.zip` | Portable zip archive |
+| **Linux (x64)** | `InkSeal-PDF-*-linux-x86_64.AppImage` | Single-file portable Linux app (`chmod +x` and run) |
+| **Linux (x64)** | `InkSeal-PDF-*-linux-amd64.deb` | Debian / Ubuntu / Pop!_OS package |
+
+## Screenshots
+
+### PDF Editor & Document Signing Workspace
+![InkSeal PDF Editor Workspace](docs/screenshots/editor-signed.png)
+
+### Create & Save Signature (Draw, Type, or Upload)
+![Create and Save Signature Modal](docs/screenshots/signature-modal.png)
+
+### Welcome Screen & Persistent Signature Vault
+![InkSeal PDF Welcome Screen](docs/screenshots/welcome.png)
 
 ## Features
 
@@ -37,7 +60,6 @@ npm run pack:linux
 ```bash
 npm run pack:win
 ```
-> On Linux, `npm run pack:win-portable` creates a ready-to-run Windows x64 `.zip` bundle (unzip on Windows and double-click `InkSeal PDF.exe`) without needing Wine. Running `npm run pack:win` on Windows (or via the included `.github/workflows/release.yml` GitHub Actions workflow) produces the standalone single-file Portable `.exe` and NSIS Installer `.exe` as well.
 
 ## Running Tests
 
